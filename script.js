@@ -179,7 +179,7 @@ navbar.style.boxShadow="none";
 });
 
 // =========================
-// Contact Form (Formspree Integration)
+// Contact Form (Web3Forms Integration)
 // =========================
 
 const form = document.querySelector(".contact-form");
@@ -187,16 +187,12 @@ const form = document.querySelector(".contact-form");
 if(form){
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
-
         const formData = new FormData(form);
 
         try {
-            const response = await fetch('https://formspree.io/f/maqrkywl', {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                body: formData
             });
 
             if (response.ok) {
