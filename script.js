@@ -179,22 +179,34 @@ navbar.style.boxShadow="none";
 });
 
 // =========================
-// Contact Form
+// Contact Form (Formspree Integration)
 // =========================
 
-const form=document.querySelector(".contact-form");
+const form = document.querySelector(".contact-form");
 
 if(form){
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-form.addEventListener("submit",(e)=>{
+        const formData = new FormData(form);
 
-e.preventDefault();
+        try {
+            const response = await fetch('https://formspree.io/f/maqrkywl', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
 
-alert("✅ Thank you! Your message has been received.");
-
-form.reset();
-
-});
-
+            if (response.ok) {
+                alert("✅ Thank you! Your message has been received.");
+                form.reset();
+            } else {
+                alert("❌ Oops! There was a problem submitting your form.");
+            }
+        } catch (error) {
+            alert("❌ Oops! Something went wrong.");
+        }
+    });
 }
-
